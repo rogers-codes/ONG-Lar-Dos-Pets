@@ -81,6 +81,25 @@ function montarCartoes(arquivos, tipo) {
 document.querySelector("#gatos .grade-catalogo").innerHTML = montarCartoes(gatos, "Gato");
 document.querySelector("#cachorros .grade-catalogo").innerHTML = montarCartoes(cachorros, "Cachorro");
 
+function atualizarContagens() {
+  const categorias = [
+    { chave: "gatos", nome: "gato", seletor: "#gatos .grade-catalogo" },
+    { chave: "cachorros", nome: "cachorro", seletor: "#cachorros .grade-catalogo" },
+  ];
+
+  categorias.forEach(({ chave, nome, seletor }) => {
+    const quantidade = document.querySelectorAll(`${seletor} .cartao-catalogo`).length;
+    document.querySelectorAll(`[data-contagem="${chave}"]`).forEach((elemento) => {
+      elemento.textContent = `${quantidade} ${nome}${quantidade === 1 ? "" : "s"} disponíveis`;
+    });
+    document.querySelectorAll(`[data-resumo="${chave}"]`).forEach((elemento) => {
+      elemento.textContent = `${quantidade} ${quantidade === 1 ? "animal" : "animais"} esperando por um lar`;
+    });
+  });
+}
+
+atualizarContagens();
+
 document.body.insertAdjacentHTML("beforeend", `
   <div class="modal-galeria" role="dialog" aria-modal="true" aria-labelledby="titulo-galeria" hidden>
     <div class="galeria-conteudo">
